@@ -14,24 +14,21 @@
  * }
  */
 class Solution {
-    public List<Integer> preorderTraversal(TreeNode root) {
-        List<Integer> output=new ArrayList<>();
-        Stack<TreeNode> stack=new Stack<>();
-        if(root==null){
-            return output;
+    public void preorderfunction(TreeNode node,List<Integer> list){
+        if(node==null){
+            return;
         }
-        stack.push(root);
-        while(!stack.isEmpty()){
-            TreeNode node=stack.pop();
-            output.add(node.val);
-            if(node.right!=null){
-                stack.push(node.right);
-            }
-            if(node.left!=null){
-                stack.push(node.left);
-            }
+        list.add(node.val);
+        preorderfunction(node.left,list);
+        preorderfunction(node.right,list);
 
+    }
+    public List<Integer> preorderTraversal(TreeNode root) {
+        List<Integer> list=new ArrayList<>();
+        if(root==null){
+            return list;
         }
-        return output;
+        preorderfunction(root,list);
+        return list;
     }
 }
